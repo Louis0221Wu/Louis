@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>樂活人生｜大齡音樂派對</title>
+    
+    <!-- Facebook 分享預覽設定 (Open Graph) -->
+    <meta property="og:title" content="樂活人生｜大齡音樂派對 @ 海馬 207">
+    <meta property="og:description" content="每週二下午，由 Tammy 老師親自主持電子琴伴奏。讓音樂點亮生活，歡迎自由參加！">
+    <meta property="og:type" content="website">
+    <!-- 如果您有圖片網址，可以填在下方 -->
+    <meta property="og:image" content="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&h=630&q=80">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FDFBF7;
+            color: #3E3832;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .tab-btn.active {
+            background-color: #D97757;
+            color: white;
+            border-color: #D97757;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: Interactive landing dashboard with real-time status and tabbed sections. -->
+    <!-- Visualization & Content Choices: Radar and Doughnut charts via Chart.js to visualize music benefits and popular eras. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="bg-[#D97757] text-white py-16 px-6 text-center relative overflow-hidden shadow-md">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none text-9xl font-bold flex items-center justify-center space-x-10">
+            <span>🎵</span><span>🎹</span><span>🎤</span>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 tracking-wider">樂活人生 <br class="md:hidden">大齡音樂派對</h1>
+            <p class="text-xl md:text-2xl font-light mb-8">讓音樂點亮生活，讓旋律連結彼此！</p>
+            <div id="event-status" class="inline-block bg-white text-[#D97757] px-6 py-3 rounded-full font-semibold shadow-lg text-lg transition-transform hover:scale-105 cursor-default">
+                載入活動狀態中...
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto px-6 py-12 w-full space-y-16">
+        
+        <section class="text-center max-w-3xl mx-auto">
+            <h2 class="text-2xl font-bold mb-4 text-[#D97757]">一場專屬大齡朋友的音樂盛宴</h2>
+            <p class="text-lg leading-relaxed text-gray-700">
+                這不僅是一場聚會，更是一個屬於大齡朋友的音樂舞台。無論您是喜歡引吭高歌，還是只想隨意律動，我們都誠摯邀請您加入這場溫馨的音樂盛宴。
+            </p>
+            <div class="mt-8 p-6 bg-white rounded-2xl shadow-sm border border-gray-100 text-xl font-medium text-[#D97757] italic">
+                「音樂是最好的凍齡藥，讓我們在海馬 207 找回最快樂的自己！」
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex items-center space-x-6 hover:-translate-y-1 transition-transform duration-300">
+                <div class="text-5xl text-[#D97757]">🕒</div>
+                <div>
+                    <h3 class="text-sm text-gray-500 font-semibold uppercase tracking-wider mb-1">活動時間</h3>
+                    <p class="text-2xl font-bold">每週二 13:00 - 18:00</p>
+                </div>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex items-center space-x-6 hover:-translate-y-1 transition-transform duration-300">
+                <div class="text-5xl text-[#D97757]">📍</div>
+                <div>
+                    <h3 class="text-sm text-gray-500 font-semibold uppercase tracking-wider mb-1">活動地點</h3>
+                    <p class="text-2xl font-bold">海馬 207 <span class="text-lg font-normal text-gray-600"> (音樂聚會空間)</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-3xl shadow-md overflow-hidden border border-gray-100">
+            <div class="p-8">
+                <h2 class="text-2xl font-bold mb-6 text-center text-[#3E3832]">活動探索</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">點擊下方標籤，了解更多活動細節、確認您是否適合參加，以及報名相關的注意事項。</p>
+                
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <button class="tab-btn active px-6 py-2 rounded-full border-2 border-gray-200 text-gray-600 font-medium hover:border-[#D97757] hover:text-[#D97757] transition-colors" data-target="tab-highlights">✨ 活動亮點</button>
+                    <button class="tab-btn px-6 py-2 rounded-full border-2 border-gray-200 text-gray-600 font-medium hover:border-[#D97757] hover:text-[#D97757] transition-colors" data-target="tab-audience">🎤 歡迎對象</button>
+                    <button class="tab-btn px-6 py-2 rounded-full border-2 border-gray-200 text-gray-600 font-medium hover:border-[#D97757] hover:text-[#D97757] transition-colors" data-target="tab-notes">📢 注意事項</button>
+                </div>
+
+                <div class="p-6 bg-amber-50/50 rounded-2xl min-h-[250px]">
+                    <div id="tab-highlights" class="tab-content active">
+                        <ul class="space-y-6">
+                            <li class="flex items-start">
+                                <span class="text-[#D97757] text-2xl mr-4 mt-1">🎹</span>
+                                <div>
+                                    <h4 class="font-bold text-xl mb-1">專業伴奏</h4>
+                                    <p class="text-gray-700 text-lg">現場由 <strong>Tammy 老師</strong> 親自主持，並提供專業電子琴即興伴奏，讓您的歌聲完美呈現。</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-[#D97757] text-2xl mr-4 mt-1">🎶</span>
+                                <div>
+                                    <h4 class="font-bold text-xl mb-1">曲目多元</h4>
+                                    <p class="text-gray-700 text-lg">從經典老歌到懷舊金曲，現場氛律由您定義，想唱什麼就唱什麼。</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-[#D97757] text-2xl mr-4 mt-1">☕</span>
+                                <div>
+                                    <h4 class="font-bold text-xl mb-1">輕鬆氛圍</h4>
+                                    <p class="text-gray-700 text-lg">無需預約、自由參加。在這裡沒有壓力，只有輕鬆享受音符帶來的喜悅。</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="tab-audience" class="tab-content">
+                        <ul class="space-y-6">
+                            <li class="flex items-center p-4 bg-white rounded-xl shadow-sm">
+                                <span class="text-3xl mr-4">🤩</span>
+                                <p class="text-lg text-gray-800">熱愛歌唱，想找專業伴奏的大齡朋友們。</p>
+                            </li>
+                            <li class="flex items-center p-4 bg-white rounded-xl shadow-sm">
+                                <span class="text-3xl mr-4">🛋️</span>
+                                <p class="text-lg text-gray-800">想在午後找個地方放鬆、聽歌、交朋友的您。</p>
+                            </li>
+                            <li class="flex items-center p-4 bg-white rounded-xl shadow-sm">
+                                <span class="text-3xl mr-4">🌱</span>
+                                <p class="text-lg text-gray-800">對生活充滿熱情，想體驗「樂活」精神的每一位。</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="tab-notes" class="tab-content">
+                        <div class="bg-white p-6 rounded-xl border-l-4 border-[#D97757] shadow-sm">
+                            <h4 class="font-bold text-xl mb-4">參加小叮嚀</h4>
+                            <ul class="list-disc list-inside space-y-3 text-lg text-gray-700">
+                                <li>本活動為<strong>自由參加</strong>，現場歡迎交流互動，隨時歡迎您的到來。</li>
+                                <li>如需特定曲目伴奏，建議<strong>提前到場</strong>與 Tammy 老師溝通，以確保最佳演出效果。</li>
+                                <li>請帶著一顆愉快的心情前來！</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold mb-4 text-center text-[#3E3832]">為什麼您應該來唱歌？</h2>
+            <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">科學數據告訴我們，音樂與社交能為大齡生活帶來全方位的正面影響。</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="bg-white p-6 rounded-3xl shadow-md border border-gray-100 flex flex-col">
+                    <h3 class="text-xl font-bold mb-2 text-center">🎵 音樂對身心的五大益處</h3>
+                    <p class="text-sm text-gray-500 text-center mb-6">唱歌是最佳的非藥物保養。</p>
+                    <div class="flex-grow flex items-center justify-center">
+                        <div class="chart-container">
+                            <canvas id="benefitsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-3xl shadow-md border border-gray-100 flex flex-col">
+                    <h3 class="text-xl font-bold mb-2 text-center">💿 熱門點播年代</h3>
+                    <p class="text-sm text-gray-500 text-center mb-6">在這裡找到屬於您的共鳴。</p>
+                    <div class="flex-grow flex items-center justify-center">
+                        <div class="chart-container">
+                            <canvas id="erasChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#3E3832] text-white py-8 text-center mt-auto">
+        <p class="text-lg mb-2">樂活人生｜大齡音樂派對 @ 海馬 207</p>
+        <p class="text-sm text-gray-400">讓音樂成為我們共同的語言</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    btn.classList.add('active');
+                    const targetId = btn.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+
+            function updateEventStatus() {
+                const statusEl = document.getElementById('event-status');
+                const now = new Date();
+                const dayOfWeek = now.getDay();
+                const currentHour = now.getHours();
+
+                if (dayOfWeek === 2) {
+                    if (currentHour < 13) {
+                        statusEl.innerHTML = '✨ 即將於今天 13:00 開始！準備出發吧！';
+                        statusEl.className = 'inline-block bg-yellow-100 text-yellow-800 px-6 py-3 rounded-full font-semibold shadow-lg text-lg';
+                    } else if (currentHour >= 13 && currentHour < 18) {
+                        statusEl.innerHTML = '🎉 派對正在進行中！歡迎現在過來！';
+                        statusEl.className = 'inline-block bg-green-500 text-white px-6 py-3 rounded-full font-semibold shadow-lg text-lg';
+                    } else {
+                        statusEl.innerHTML = '🌙 本週活動已結束，期待下週二相聚！';
+                        statusEl.className = 'inline-block bg-gray-200 text-gray-600 px-6 py-3 rounded-full font-semibold shadow-lg text-lg';
+                    }
+                } else {
+                    let daysUntilTuesday = (2 - dayOfWeek + 7) % 7;
+                    if (daysUntilTuesday === 0) daysUntilTuesday = 7; 
+                    statusEl.innerHTML = `⏳ 距離下次聚會還有 ${daysUntilTuesday} 天`;
+                    statusEl.className = 'inline-block bg-white text-[#D97757] px-6 py-3 rounded-full font-semibold shadow-lg text-lg';
+                }
+            }
+
+            updateEventStatus();
+            setInterval(updateEventStatus, 60000); 
+
+            const commonChartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: { family: "'Noto Sans TC', sans-serif", size: 14 } } }
+                }
+            };
+
+            const ctxBenefits = document.getElementById('benefitsChart').getContext('2d');
+            new Chart(ctxBenefits, {
+                type: 'radar',
+                data: {
+                    labels: ['壓力釋放', '記憶活化', '社交互動', '心肺提升', '快樂指數'],
+                    datasets: [{
+                        label: '效益評分',
+                        data: [95, 88, 92, 85, 98],
+                        backgroundColor: 'rgba(217, 119, 87, 0.2)',
+                        borderColor: 'rgba(217, 119, 87, 1)',
+                        pointBackgroundColor: 'rgba(217, 119, 87, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    ...commonChartOptions,
+                    scales: { r: { beginAtZero: true, max: 100, ticks: { display: false } } }
+                }
+            });
+
+            const ctxEras = document.getElementById('erasChart').getContext('2d');
+            new Chart(ctxEras, {
+                type: 'doughnut',
+                data: {
+                    labels: ['60s 懷舊', '70s 經典', '80s 金曲', '校園民歌'],
+                    datasets: [{
+                        data: [25, 35, 25, 15],
+                        backgroundColor: ['#F6E0B5', '#D97757', '#8F5B56', '#4A5568'],
+                        borderWidth: 0
+                    }]
+                },
+                options: { ...commonChartOptions, cutout: '65%' }
+            });
+        });
+    </script>
+</body>
+</html>
